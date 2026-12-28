@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --color-roxo: #4b1f6f;
+  --color-roxo-fundo: #381453;
+  --color-roxo-claro: #e6dced;
+  --color-lilas: #f3edf6;
+  --color-dourado: #c9a24b;
+  --color-papel: #fdfbf8;
+  --color-tinta: #22142c;
+  --color-suave: #67566f;
+  --color-linha: #dfd6e2;
+  --color-contorno: #8c7a96;
+  --color-erro: #a1243b;
+  --color-erro-fundo: #fbeef0;
+
+  --font-titulo: var(--fonte-titulo), Georgia, serif;
+  --font-sans: var(--fonte-texto), system-ui, sans-serif;
+
+  --ease-sai: cubic-bezier(0.16, 1, 0.3, 1);
+  --animate-fio: fio 1.8s var(--ease-sai) both;
+  --animate-folha: folha 0.28s var(--ease-sai);
+}
+
+@keyframes fio {
+  from { clip-path: inset(-20% 100% -20% 0); }
+  to { clip-path: inset(-20% 0 -20% 0); }
+}
+@keyframes folha {
+  from { transform: translateY(24px); opacity: 0; }
+}
+
+@layer base {
+  html {
+    background: var(--color-papel);
+    color: var(--color-tinta);
+    accent-color: var(--color-roxo);
+    -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+  }
+  html:has(dialog[open]) { overflow: hidden; }
+  ::selection { background: var(--color-roxo); color: #fff; }
+  :focus-visible {
+    outline: 3px solid var(--color-roxo);
+    outline-offset: 2px;
+  }
+  .no-roxo :focus-visible { outline-color: #fff; }
+  h1:focus, h2:focus { outline: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  button:not(:disabled), select, summary, label:has(input) { cursor: pointer; }
+}
+
+@layer components {
+  .botao {
+    @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-5 text-base font-semibold transition-colors duration-150;
+  }
+  .botao:disabled { @apply cursor-not-allowed bg-linha text-suave; }
+  .botao-roxo { @apply bg-roxo text-white hover:bg-roxo-fundo active:bg-roxo-fundo; }
+  .botao-branco { @apply bg-white text-roxo hover:bg-lilas active:bg-lilas; }
+  .botao-linha { @apply border border-contorno bg-transparent text-roxo hover:bg-lilas active:bg-lilas; }
+  .botao-erro { @apply bg-erro text-white hover:brightness-90; }
+  .campo {
+    @apply block min-h-12 w-full rounded-lg border border-contorno bg-white px-3.5 py-2.5 text-base text-tinta placeholder:text-suave;
+  }
+  .campo[aria-invalid="true"] { @apply border-erro; }
+  .elo { @apply font-semibold text-roxo underline decoration-dourado decoration-1 underline-offset-4 hover:decoration-2; }
+  .toque { @apply inline-flex min-h-11 items-center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after, ::backdrop {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@utility hachura {
+  background: repeating-linear-gradient(135deg, #f1edf2 0 6px, #f8f5f8 6px 12px);
+}
